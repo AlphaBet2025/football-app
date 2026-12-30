@@ -1,14 +1,53 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>{{ club_name }} Squad</title>
+        <style>
+        .pitch {
+            background: #2e8b3d;
+            width: 1000px;
+            padding: 20px;
+            border: 3px solid white;
+            border-radius: 8px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .player {
+            background: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
 </head>
+
 <body>
     <h1>{{ club_name }}</h1>
+    <div class="pitch">
+        {% for position, group in positions.items() %}
+        <div class="row">
+            {% for player in group %}
+            <div class="player">{{ player[1] }}</div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if no_position %}
+    <h3>No position listed</h3>
     <ul>
-        {% for player in players %}
-            <li>{{ player[1] }} - {{ player[2] }}</li>
+        {% for player in no_position %}
+        <li>{{ player[1] }}</li>
         {% endfor %}
     </ul>
+    {% endif %}
 </body>
+
 </html>

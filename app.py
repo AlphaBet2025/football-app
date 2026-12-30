@@ -9,7 +9,17 @@ templates = Jinja2Templates(directory="templates")
 def show_squad(request: Request, club_id: int):
     club_name = get_club_name(club_id)
     players = get_players_by_club(club_id)
+    positions = {"Offence": [], "Midfield": [], "Defence": [], "Goalkeeper": []}
+    no_position = []  # players the API gave no position for
+    for player in players:
+        position = player[2] # index 2 is the position column in each row tuple
+        if position in positions:
+            positions[position].append(player)
+        else:
+            no_position.append(player)
+            
     return templates.TemplateResponse(request, "squad.html", {  # request must be passed positionally in this Starlette version, not as a dict key
         "club_name": club_name,
-        "players": players
+        "positions": positions,
+        "no_position": no_position
     })
