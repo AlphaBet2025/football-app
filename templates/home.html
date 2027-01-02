@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Clubs</title>
+</head>
+
+<body>
+    <h1>Premier League Clubs</h1>
+    <ul>
+        {% for club in clubs %}
+        <li><a href="/squad/{{ club[0] }}">{{ club[1] }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>

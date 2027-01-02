@@ -46,3 +46,7 @@ def get_club_name(club_id):
     cursor.execute("SELECT name FROM clubs WHERE id = ?", (club_id,))
     result = cursor.fetchone()
     return result[0] if result else None  # returns the club name if found, otherwise None
+
+def get_all_clubs():
+    cursor.execute("SELECT id, name FROM clubs ORDER BY name")  # ORDER BY sorts alphabetically by name
+    return cursor.fetchall()

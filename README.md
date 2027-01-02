@@ -63,7 +63,7 @@ A Python project that pulls real football data (squads, fixtures) to:
 - [x] Loop over all Premier League clubs
 - [x] Build a basic FastAPI + Jinja2 page showing one club's squad as a list
 - [x] Lay players out positionally on an actual pitch graphic
-- [ ] Homepage listing all clubs as links, so URLs don't have to be typed by hand
+- [x] Homepage listing all clubs as links, so URLs don't have to be typed by hand
 - [ ] Settle where minutes/starts data comes from (FPL feed checked, see Open Questions; API-Football free tier still untested)
 - [ ] Add predicted lineup logic (based on minutes played / starts; until a source is found, I pick the predicted XI by hand)
 - [ ] Add tactical formation tweaks (custom formation picker; a "most-used formation" option would need real lineup data, so it depends on the minutes/starts source)
@@ -107,10 +107,7 @@ A Python project that pulls real football data (squads, fixtures) to:
 ## Future Project Ideas (not started)
 
 - **Match outcome predictor** (pandas, scikit-learn/XGBoost) — predict win/draw/loss from historical results. Just a fun project, not meant to beat bookmaker odds. Free historical results exist from football-data.co.uk (columns unverified). Might be scrapped later.
-- **Player value analyzer** (pandas, scikit-learn/XGBoost) — my own formula (age, position, and performance stats if available), compared against a crowd-opinion value like Transfermarkt to flag "overrated/underrated" (meaning: differs from crowd opinion, not objectively wrong). Needs player stats and a market-value source; public Transfermarkt datasets exist but license/freshness are unchecked.
-- **AI player scout** (pandas + an AI API) — send my own data (squad, ages, depth chart, team playstyle tags I set by hand, budget) to an AI model and ask which positions are thin and who might fit. A hobby project costs very little per call. The AI's talk about real players comes from its training memory, so suggestions are labeled unverified. Could become a later feature of this project.
-- **Role-based player rater** (parked, may merge with the player value analyzer) — stat-profile score per role vs. same-position peers, from effectiveness stats (duels won, pass completion, etc.), not positional data. Role weights are my own judgment. It would be the middle layer for the scout: stats → role scores → team needs → AI explanation. Free stats are coarse, so role fit will be rough.
-- Possibly combine the analytics ideas into one project later, once this project is more mature.
+- Player value analyzer, AI player scout and role rater moved to the Football Scout Map project (separate repo).
 
 ## Session Log
 
@@ -133,3 +130,9 @@ Paste a short summary here at the end of each working session (what got done, wh
 **Oct 24 —** Planning session, no code. Decided the fantasy planner is fully user-editable (prices, budget, free transfers, configurable chips including a custom limitless chip) and needs no external price data. Dropped "every division" as a goal. Researched free sources for minutes/starts and player stats (FPL public feed, API-Football free tier, `soccerdata` scraping) — none confirmed yet. Predicted lineups use hand-picked XIs until a source is found. Refined future project ideas (predictor, value analyzer, AI scout, role rater). Next: continue the pitch graphic; when ready, run the data-source checks listed in Open Questions.
 
 **Dec 30 —** Built the pitch graphic: players grouped by position in `app.py` (plus a "No position listed" group so nobody is dropped), rendered as four flex rows in `squad.html`, styled as a green pitch with white name tags. Looked at the FPL feed and a shared player-image folder: image filenames use FPL ids and the feed has `birth_date` to match on. Next: settle the minutes/starts data source, then pick an XI and bench with a formation.
+
+**Dec 31 —** Moved three analytics ideas (value analyzer, AI scout, role rater) to a new separate project, Football Scout Map. Match outcome predictor stays here as a future fun idea. No code changes.
+
+**Jan 1 —** Renamed the repo and folder to football-lineup-app, updated the git remote and rebuilt the .venv. No code changes.
+
+**Jan 1 (later) —** Added a homepage at `/` listing all 20 clubs as links (`get_all_clubs`, `home.html`). Runs on port 8001 while my other project is running. Next: settle the minutes/starts data source.
