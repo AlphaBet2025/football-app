@@ -135,4 +135,4 @@ Paste a short summary here at the end of each working session (what got done, wh
 
 **Jan 1 —** Renamed the repo and folder to football-lineup-app, updated the git remote and rebuilt the .venv. No code changes.
 
-**Jan 1 (later) —** Added a homepage at `/` listing all 20 clubs as links (`get_all_clubs`, `home.html`). Runs on port 8001 while my other project is running. Next: settle the minutes/starts data source.
+**Jan 1 (later) —** Added a homepage at `/` listing all 20 clubs as links (`get_all_clubs`, `home.html`). Next: settle the minutes/starts data source.
